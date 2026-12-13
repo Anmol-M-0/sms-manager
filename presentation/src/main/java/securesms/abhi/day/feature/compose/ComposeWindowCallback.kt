@@ -1,0 +1,124 @@
+package securesms.abhi.day.feature.compose
+
+import android.app.Activity
+import android.graphics.Rect
+import android.view.ActionMode
+import android.view.KeyEvent
+import android.view.Menu
+import android.view.MenuItem
+import android.view.MotionEvent
+import android.view.SearchEvent
+import android.view.View
+import android.view.Window
+import android.view.WindowManager
+import android.view.accessibility.AccessibilityEvent
+import securesms.abhi.day.feature.compose.editing.DetailedChipView
+
+class ComposeWindowCallback(
+    private val localCallback: Window.Callback,
+    private val activity: Activity
+) : Window.Callback {
+
+    override fun dispatchKeyEvent(keyEvent: KeyEvent): Boolean {
+        return localCallback.dispatchKeyEvent(keyEvent)
+    }
+
+    override fun dispatchKeyShortcutEvent(keyEvent: KeyEvent): Boolean {
+        return localCallback.dispatchKeyShortcutEvent(keyEvent)
+    }
+
+    override fun dispatchTouchEvent(motionEvent: MotionEvent): Boolean {
+        if (motionEvent.action == MotionEvent.ACTION_DOWN) {
+            when (val v = activity.currentFocus) {
+                is DetailedChipView -> {
+                    val rect = Rect().apply { v.getGlobalVisibleRect(this) }
+                    if (!rect.contains(motionEvent.rawX.toInt(), motionEvent.rawY.toInt())) {
+                        v.hide()
+                        return true
+                    }
+                }
+            }
+        }
+        return localCallback.dispatchTouchEvent(motionEvent)
+    }
+
+    override fun dispatchTrackballEvent(motionEvent: MotionEvent): Boolean {
+        return localCallback.dispatchTrackballEvent(motionEvent)
+    }
+
+    override fun dispatchGenericMotionEvent(motionEvent: MotionEvent): Boolean {
+        return localCallback.dispatchGenericMotionEvent(motionEvent)
+    }
+
+    override fun dispatchPopulateAccessibilityEvent(accessibilityEvent: AccessibilityEvent): Boolean {
+        return localCallback.dispatchPopulateAccessibilityEvent(accessibilityEvent)
+    }
+
+    override fun onCreatePanelView(i: Int): View? {
+        return localCallback.onCreatePanelView(i)
+    }
+
+    override fun onCreatePanelMenu(i: Int, menu: Menu): Boolean {
+        return localCallback.onCreatePanelMenu(i, menu)
+    }
+
+    override fun onPreparePanel(i: Int, view: View?, menu: Menu): Boolean {
+        return localCallback.onPreparePanel(i, view, menu)
+    }
+
+    override fun onMenuOpened(i: Int, menu: Menu): Boolean {
+        return localCallback.onMenuOpened(i, menu)
+    }
+
+    override fun onMenuItemSelected(i: Int, menuItem: MenuItem): Boolean {
+        return localCallback.onMenuItemSelected(i, menuItem)
+    }
+
+    override fun onWindowAttributesChanged(layoutParams: WindowManager.LayoutParams) {
+        localCallback.onWindowAttributesChanged(layoutParams)
+    }
+
+    override fun onContentChanged() {
+        localCallback.onContentChanged()
+    }
+
+    override fun onWindowFocusChanged(b: Boolean) {
+        localCallback.onWindowFocusChanged(b)
+    }
+
+    override fun onAttachedToWindow() {
+        localCallback.onAttachedToWindow()
+    }
+
+    override fun onDetachedFromWindow() {
+        localCallback.onDetachedFromWindow()
+    }
+
+    override fun onPanelClosed(i: Int, menu: Menu) {
+        localCallback.onPanelClosed(i, menu)
+    }
+
+    override fun onSearchRequested(): Boolean {
+        return localCallback.onSearchRequested()
+    }
+
+    override fun onSearchRequested(searchEvent: SearchEvent): Boolean {
+        return localCallback.onSearchRequested(searchEvent)
+    }
+
+    override fun onWindowStartingActionMode(callback: ActionMode.Callback): ActionMode? {
+        return localCallback.onWindowStartingActionMode(callback)
+    }
+
+    override fun onWindowStartingActionMode(callback: ActionMode.Callback, i: Int): ActionMode? {
+        return localCallback.onWindowStartingActionMode(callback, i)
+    }
+
+    override fun onActionModeStarted(actionMode: ActionMode) {
+        localCallback.onActionModeStarted(actionMode)
+    }
+
+    override fun onActionModeFinished(actionMode: ActionMode) {
+        localCallback.onActionModeFinished(actionMode)
+    }
+}

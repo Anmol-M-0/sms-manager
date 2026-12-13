@@ -1,0 +1,20 @@
+PackageName: securesms.abhi.day
+Name: SECURESMS
+Summary: The most beautiful SMS messenger for Android
+License: GPL-3.0
+AuthorName: Marcos Jones
+SourceCode: https://github.com/octoshrimpy/securesms
+IssueTracker: https://github.com/octoshrimpy/securesms/issues
+WebSite: ""
+Categories:
+  - Communication
+  - Internet
+AntiFeatures: NonFreeNet
+CurrentVersion: "4.1.1"
+CurrentVersionCode: 2229
+Description: |
+  SECURESMS is an open source replacement for the stock messaging app on Android.
+  It displays SMS/MMS conversations, supports scheduled sends, backups, voice
+  messages, speech-to-text and text-to-speech, and more.  
+  SECURESMS connects to public APIs (e.g. Space Devs) for news and may fetch
+  thumbnails from third-party hosts, so it’s marked as NonFreeNet.
